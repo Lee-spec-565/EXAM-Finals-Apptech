@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
 plugins: [react()],
-base: '/Apptech-Portfolio/',
+base: '/https://lee-spec-565.github.io/Apptech-Portfolio//',
 })

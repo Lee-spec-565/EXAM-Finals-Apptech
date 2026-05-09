@@ -1,9 +1,9 @@
 {
+  "homepage": "https://github.com/Lee-spec-565/Apptech-Portfolio",
   "name": "contact-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": ".",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

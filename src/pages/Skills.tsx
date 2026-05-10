@@ -4,7 +4,6 @@ type Skill = { name: string; level: number }
 
 const skills: Skill[] = [
   { name: 'HTML & CSS', level: 60 },
-  { name: 'JavaScript', level: 70 },
   { name: 'TypeScript', level: 75 },
   { name: 'React', level: 70 },
   { name: 'Node.js', level: 65 },

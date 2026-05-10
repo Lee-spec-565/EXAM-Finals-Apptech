@@ -6,14 +6,15 @@ import About from './pages/About'
 import Skills from './pages/Skills'
 import Portfolio from './pages/Portfolio'
 import Contact from './pages/Contact'
+import AdminLogin from './pages/admin/AdminLogin'
+import AdminInbox from './pages/admin/AdminInbox'
 
-export default function App() {
+function PortfolioLayout() {
   return (
     <div className="app-shell">
       <aside className="app-left">
         <Sidebar />
       </aside>
-
       <main className="app-right">
         <Navbar />
         <Routes>
@@ -26,5 +27,15 @@ export default function App() {
         </Routes>
       </main>
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="/admin/inbox" element={<AdminInbox />} />
+      <Route path="*" element={<PortfolioLayout />} />
+    </Routes>
   )
 }

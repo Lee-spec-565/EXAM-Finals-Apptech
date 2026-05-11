@@ -1,10 +1,11 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import './Navbar.css'
 
-export default function Navbar() {
+
+export default function Menubar() {
   const navigate = useNavigate()
 
   return (
+    
     <nav className="navbar">
       <ul className="nav-links">
         <li>
@@ -30,3 +31,4 @@ export default function Navbar() {
     </nav>
   )
 }
+

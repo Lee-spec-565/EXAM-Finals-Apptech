@@ -1,4 +1,4 @@
-import './Page.css'
+
 
 
 export default function About() {

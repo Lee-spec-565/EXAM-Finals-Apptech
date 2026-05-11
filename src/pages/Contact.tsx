@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
-import { db } from '../firebase'
-import './Page.css'
+
 
 
 
@@ -72,17 +70,6 @@ export default function Contact() {
       )
 
       console.log('SUCCESS:', response)
-
-      try {
-        await addDoc(collection(db, 'messages'), {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          timestamp: serverTimestamp(),
-        })
-      } catch (firestoreErr) {
-        console.error('Firestore save failed:', firestoreErr)
-      }
 
       setStatus('Message sent successfully!')
       setStatusType('success')

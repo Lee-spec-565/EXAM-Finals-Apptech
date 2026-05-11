@@ -6,8 +6,7 @@ import About from './pages/About'
 import Skills from './pages/Skills'
 import Portfolio from './pages/Portfolio'
 import Contact from './pages/Contact'
-import AdminLogin from './pages/admin/AdminLogin'
-import AdminInbox from './pages/admin/AdminInbox'
+
 
 function PortfolioLayout() {
   return (
@@ -33,8 +32,6 @@ function PortfolioLayout() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/admin/login" element={<AdminLogin />} />
-      <Route path="/admin/inbox" element={<AdminInbox />} />
       <Route path="*" element={<PortfolioLayout />} />
     </Routes>
   )

@@ -1,4 +1,4 @@
-import './Page.css'
+
 
 type Project = {
   title: string

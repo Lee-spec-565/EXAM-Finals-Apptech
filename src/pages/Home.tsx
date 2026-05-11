@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import './Page.css'
+
 
 
 export default function Home() {
@@ -22,7 +22,7 @@ export default function Home() {
             View my work
           </Link>
           <Link to="/contact" className="btn-ghost">
-            Get in touch →
+            Get in touch 
           </Link>
         </div>
       </div>

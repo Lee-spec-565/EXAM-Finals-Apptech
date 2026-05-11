@@ -1,4 +1,4 @@
-import './Page.css'
+
 
 type Skill = { name: string; level: number }
 

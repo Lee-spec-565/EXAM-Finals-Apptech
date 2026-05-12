@@ -1,34 +1,20 @@
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
+import { Navbar, Nav, Container } from 'react-bootstrap'
 
-
-export default function Menubar() {
-  const navigate = useNavigate()
-
+export default function AppNavbar() {
   return (
-    
-    <nav className="navbar">
-      <ul className="nav-links">
-        <li>
-          <NavLink to="/about" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-            About me
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/skills" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-            Skills
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/portfolio" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-            Portfolio
-          </NavLink>
-        </li>
-      </ul>
-
-      <button className="contact-btn" onClick={() => navigate('/contact')}>
-        CONTACT ME
-      </button>
-    </nav>
+    <Navbar bg="dark" variant="dark" expand="lg" sticky="top">
+      <Container>
+        <Navbar.Brand as={NavLink} to="/">Christian Ling-o</Navbar.Brand>
+        <Navbar.Toggle aria-controls="main-nav" />
+        <Navbar.Collapse id="main-nav">
+          <Nav className="ms-auto">
+            <Nav.Link as={NavLink} to="/">Home</Nav.Link>
+            <Nav.Link as={NavLink} to="/about">About</Nav.Link>
+            <Nav.Link as={NavLink} to="/contact">Contact</Nav.Link>
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
   )
 }
-

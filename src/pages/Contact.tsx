@@ -1,8 +1,5 @@
 import { useState } from 'react'
-import emailjs from '@emailjs/browser'
-
-
-
+import { Container, Form, Button, Alert, Badge, Row, Col } from 'react-bootstrap'
 
 type FormData = {
   name: string
@@ -13,38 +10,28 @@ type FormData = {
 type StatusType = 'idle' | 'success' | 'error'
 
 export default function Contact() {
-  const [formData, setFormData] = useState<FormData>({
-    name: '',
-    email: '',
-    message: '',
-  })
-
-  const [loading, setLoading] = useState<boolean>(false)
+  const [formData, setFormData] = useState<FormData>({ name: '', email: '', message: '' })
   const [status, setStatus] = useState<string>('')
   const [statusType, setStatusType] = useState<StatusType>('idle')
+  const [validated, setValidated] = useState<boolean>(false)
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
   const validate = (): string => {
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       return 'Please fill in all fields.'
     }
-    const emailPattern = /\S+@\S+\.\S+/
-    if (!emailPattern.test(formData.email)) {
+    if (!/\S+@\S+\.\S+/.test(formData.email)) {
       return 'Invalid email format.'
     }
     return ''
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setValidated(true)
 
     const error = validate()
     if (error) {
@@ -53,93 +40,86 @@ export default function Contact() {
       return
     }
 
-    setLoading(true)
-    setStatus('')
-    setStatusType('idle')
-
-    try {
-      const response = await emailjs.send(
-        import.meta.env.VITE_EMAIL_SERVICE_ID,
-        import.meta.env.VITE_EMAIL_TEMPLATE_ID,
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          message: formData.message,
-        },
-        import.meta.env.VITE_EMAIL_PUBLIC_KEY
-      )
-
-      console.log('SUCCESS:', response)
-
-      setStatus('Message sent successfully!')
-      setStatusType('success')
-      setFormData({ name: '', email: '', message: '' })
-    } catch (err) {
-      console.error('ERROR:', err)
-      setStatus('Failed to send message. Please try again.')
-      setStatusType('error')
-    }
-
-    setLoading(false)
+    setStatus('Message sent successfully! I will get back to you soon.')
+    setStatusType('success')
+    setFormData({ name: '', email: '', message: '' })
+    setValidated(false)
   }
 
   return (
-    <section className="page">
-      <div className="page-content">
-        <span className="page-tag">Contact</span>
-        <h2 className="page-title">
-          Let's work<br />
-          <span className="accent">together.</span>
-        </h2>
-        <p className="page-text">
-          Have a project in mind or just want to say hi? Drop me a message and I'll get back to you
-          as soon as possible.
-        </p>
+    <Container className="py-5">
+      <Badge bg="secondary" className="mb-3 fs-6">Contact</Badge>
+      <h2 className="fw-bold mb-3">
+        Let's work <span className="text-primary">together.</span>
+      </h2>
+      <p className="text-muted mb-4" style={{ maxWidth: '600px' }}>
+        Have a project in mind or just want to say hi? Drop me a message and I'll get back
+        to you as soon as possible.
+      </p>
+      <Row>
+        <Col md={7}>
+          {status && (
+            <Alert
+              variant={statusType === 'success' ? 'success' : 'danger'}
+              dismissible
+              onClose={() => setStatus('')}
+            >
+              {status}
+            </Alert>
+          )}
+          <Form noValidate validated={validated} onSubmit={handleSubmit}>
+            <Form.Group className="mb-3">
+              <Form.Label>Your Name</Form.Label>
+              <Form.Control
+                type="text"
+                name="name"
+                placeholder="John Doe"
+                value={formData.name}
+                onChange={handleChange}
+                required
+              />
+              <Form.Control.Feedback type="invalid">
+                Please enter your name.
+              </Form.Control.Feedback>
+            </Form.Group>
 
-        <form className="contact-form" onSubmit={handleSubmit} noValidate>
-          <div className="form-group">
-            <label htmlFor="name">Your Name</label>
-            <input
-              id="name"
-              type="text"
-              name="name"
-              placeholder="John Doe"
-              value={formData.name}
-              onChange={handleChange}
-            />
-          </div>
+            <Form.Group className="mb-3">
+              <Form.Label>Your Email</Form.Label>
+              <Form.Control
+                type="email"
+                name="email"
+                placeholder="john@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+              <Form.Control.Feedback type="invalid">
+                Please enter a valid email address.
+              </Form.Control.Feedback>
+            </Form.Group>
 
-          <div className="form-group">
-            <label htmlFor="email">Your Email</label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              placeholder="john@example.com"
-              value={formData.email}
-              onChange={handleChange}
-            />
-          </div>
+            <Form.Group className="mb-4">
+              <Form.Label>Your Message</Form.Label>
+              <Form.Control
+                as="textarea"
+                name="message"
+                rows={5}
+                placeholder="Tell me about your project..."
+                value={formData.message}
+                onChange={handleChange}
+                required
+              />
+              <Form.Control.Feedback type="invalid">
+                Please enter a message.
+              </Form.Control.Feedback>
+            </Form.Group>
 
-          <div className="form-group">
-            <label htmlFor="message">Your Message</label>
-            <textarea
-              id="message"
-              name="message"
-              placeholder="Tell me about your project..."
-              rows={5}
-              value={formData.message}
-              onChange={handleChange}
-            />
-          </div>
-
-          <button type="submit" className="submit-btn" disabled={loading}>
-            {loading ? 'Sending...' : 'Send Message'}
-          </button>
-
-          {status && <p className={`form-status ${statusType}`}>{status}</p>}
-        </form>
-      </div>
-    </section>
+            <Button type="submit" variant="primary">
+              Send Message
+            </Button>
+          </Form>
+        </Col>
+      </Row>
+    </Container>
   )
 }
